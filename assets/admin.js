@@ -21,7 +21,7 @@
     const go = () => { pw = $('#pw').value; sessionStorage.setItem('as_admin', pw); render(); }; $('#go').onclick = go; $('#pw').onkeydown = e => { if (e.key === 'Enter') go(); };
   }
   function shell() {
-    app.innerHTML = `<div class="tabs" style="justify-content:flex-start">${[['overview', '📊 Overview'], ['bookings', '🙏 Bookings'], ['leads', '👥 Leads'], ['activity', '🪐 Activity'], ['reviews', '💬 Reviews']].map(t => `<button data-t="${t[0]}" class="${tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div><div id="pane"><span class="loading"></span></div>`;
+    app.innerHTML = `<div class="tabs" style="justify-content:flex-start">${[['overview', '📊 Overview'], ['bookings', '🙏 Bookings'], ['leads', '👥 Leads'], ['activity', '🪐 Activity'], ['engage', '📈 Engagement'], ['reviews', '💬 Reviews']].map(t => `<button data-t="${t[0]}" class="${tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div><div id="pane"><span class="loading"></span></div>`;
     $$('[data-t]').forEach(b => b.onclick = () => { tab = b.dataset.t; render(); });
   }
   async function render() {
@@ -64,6 +64,24 @@
           <div class="card scroll"><table class="t"><tr><th>When</th><th>Event</th><th>Name</th><th>Phone</th><th>City</th><th>Birth / details</th><th></th></tr>${rows.filter(r => leads || r.event !== 'page').map(r => `<tr><td class="small">${fmt(r.created_at)}</td><td><span class="pill">${esc(r.event)}</span></td><td>${esc(r.name || '')}</td><td>${esc(r.phone || '')}</td><td>${esc(r.city || r.country || '')}</td>
             <td class="small">${r.birth ? esc(`${r.birth.date || ''} ${r.birth.time || ''} ${r.birth.place || ''}`) : ''} ${r.meta ? '<span class="muted">' + esc(JSON.stringify(r.meta)).slice(0, 140) + '</span>' : ''}</td><td>${r.phone ? `<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="${waTo(r.phone, `Radhe Radhe ${r.name || ''} 🙏 This is Manasvi from Astro-Shree.`)}">💬</a>` : ''}</td></tr>`).join('')}</table></div>`;
         $('#q').onchange = e => { query = e.target.value; render(); }; $('#exp').onclick = () => csv(rows, ['created_at', 'event', 'name', 'phone', 'email', 'city', 'birth', 'meta', 'country'], leads ? 'astro-leads' : 'astro-activity');
+      }
+      if (tab === 'engage') {
+        const { rows } = await api('stats'), since = Date.now() - 30 * 864e5, r30 = rows.filter(r => +new Date(r.created_at) > since), prev = rows.filter(r => { const t = +new Date(r.created_at); return t <= since && t > since - 30 * 864e5; });
+        const vis = rs => new Set(rs.map(r => r.visitor_id).filter(Boolean)).size;
+        const byV = {}; r30.forEach(r => { if (!r.visitor_id) return; (byV[r.visitor_id] = byV[r.visitor_id] || { days: new Set(), n: 0 }); byV[r.visitor_id].days.add(r.created_at.slice(0, 10)); if (r.event === 'page') byV[r.visitor_id].n++; });
+        const vs = Object.values(byV), ret = vs.filter(v => v.days.size > 1).length, avgP = vs.length ? (vs.reduce((s, v) => s + v.n, 0) / vs.length).toFixed(1) : 0;
+        const chg = (a, b) => b ? ((a - b) / b * 100).toFixed(0) + '% vs prev 30d' : 'new';
+        const sc = r30.filter(r => r.event === 'science'), sa = a => sc.filter(r => r.act === a);
+        const top = (arr, k) => { const m = {}; arr.forEach(r => { const x = r[k] || '—'; m[x] = (m[x] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 10); };
+        const tbl = (arr, k) => `<table class="t">${top(arr, k).map(p => `<tr><td>${esc(p[0])}</td><td><b>${p[1]}</b></td></tr>`).join('') || '<tr><td class="muted">No data yet</td></tr>'}</table>`;
+        const feats = {}; r30.filter(r => r.event !== 'page' && r.event !== 'visit' && r.event !== 'science').forEach(r => { feats[r.event] = (feats[r.event] || 0) + 1; });
+        const langs = top(r30.filter(r => r.event === 'page'), 'lang'), ctry = {}; r30.forEach(r => { ctry[r.country || '—'] = (ctry[r.country || '—'] || 0) + 1; });
+        pane.innerHTML = `<div class="grid g4">${[[vis(r30), 'Visitors (30d)', chg(vis(r30), vis(prev))], [r30.filter(r => r.event === 'page').length, 'Page views', chg(r30.filter(r => r.event === 'page').length, prev.filter(r => r.event === 'page').length)], [ret, 'Returning visitors', vs.length ? Math.round(ret / vs.length * 100) + '% of visitors' : ''], [avgP, 'Pages / visitor', '']].map(x => `<div class="card center"><div style="font-size:1.8rem;font-weight:800">${x[0]}</div><div>${x[1]}</div><div class="small muted">${x[2]}</div></div>`).join('')}</div>
+        <h3 style="margin-top:20px">🔬 Science page (30d)</h3>
+        <div class="grid g4">${[[vis(sc), 'Science visitors'], [sa('open').length, 'Page opens'], [sa('card').length, 'Cards opened'], [sa('img').length, 'Share images made'], [sa('wa').length, 'WhatsApp shares'], [sa('tool').length, 'Lab tool uses'], [sa('home_promo').length, 'Home promo clicks'], [sa('why_click').length, '"Kyun?" strip clicks']].map(x => `<div class="card center"><div style="font-size:1.6rem;font-weight:800">${x[0]}</div><div class="small">${x[1]}</div></div>`).join('')}</div>
+        <div class="grid g3" style="margin-top:14px"><div class="card"><h3>Most opened cards</h3>${tbl(sa('card'), 'cid')}</div><div class="card"><h3>Most shared as image</h3>${tbl(sa('img'), 'cid')}</div><div class="card"><h3>Lab tools used</h3>${tbl(sa('tool'), 'cid')}</div></div>
+        <div class="grid g3" style="margin-top:14px"><div class="card"><h3>Features used</h3><table class="t">${Object.entries(feats).sort((a, b) => b[1] - a[1]).map(p => `<tr><td>${esc(p[0])}</td><td><b>${p[1]}</b></td></tr>`).join('')}</table></div><div class="card"><h3>Language</h3>${tbl(r30.filter(r => r.event === 'page'), 'lang')}</div><div class="card"><h3>Country</h3><table class="t">${Object.entries(ctry).sort((a, b) => b[1] - a[1]).slice(0, 8).map(p => `<tr><td>${esc(p[0])}</td><td><b>${p[1]}</b></td></tr>`).join('')}</table></div></div>
+        <p class="small muted" style="margin-top:12px">Anonymous counts only — no names or numbers are stored for these events. Science tracking starts from today's update.</p>`;
       }
       if (tab === 'reviews') {
         const { rows } = await api('reviews');

@@ -140,4 +140,18 @@
   }
   App.shareImage = makeImage;
   document.addEventListener('click', e => { const b = e.target.closest('[data-scimg]'); if (b) { e.preventDefault(); e.stopPropagation(); b.disabled = true; makeImage(+b.dataset.scimg).finally(() => { b.disabled = false; }); } });
+
+  /* ---- 8. engagement tracking (anonymous, no personal data) ---- */
+  const L = (act, id) => { try { App.log && App.log('science', { meta: { act, id: String(id || '').slice(0, 60) } }); } catch (e) { } };
+  document.addEventListener('toggle', e => { const d = e.target; if (d.classList && d.classList.contains('sc-card') && d.open) L('card', (d.querySelector('.n') || {}).textContent); }, true);
+  document.addEventListener('click', e => {
+    const t = e.target; if (!t.closest) return;
+    const im = t.closest('[data-scimg]'); if (im) { const c = (window.SCI_CARDS || [])[+im.dataset.scimg]; L('img', c && c.en[0]); return; }
+    if (t.closest('.sc-share') || (t.closest('a[href*="wa.me"]') && curRoute() === 'science')) { L('wa', curRoute()); return; }
+    if (t.closest('.xnew,.xsci a.btn')) { L('home_promo'); return; }
+    if (t.closest('.xwhy a')) { L('why_click', curRoute()); return; }
+    if (curRoute() === 'science') { const s = t.closest('section[id]'); if (s && t.closest('button,select,input,.pt-cell,[data-go]')) L('tool', s.id); }
+  });
+  window.addEventListener('hashchange', () => { if (curRoute() === 'science') L('open', 'science'); });
+  if (curRoute() === 'science') setTimeout(() => L('open', 'science'), 500);
 })();

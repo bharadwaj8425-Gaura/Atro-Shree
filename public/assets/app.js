@@ -47,7 +47,7 @@
 
   /* ---------------- layout ---------------- */
   const NAV = [['', '🏠', 'Home', 'होम'], ['kundli', '🪐', 'Kundli', 'कुंडली'], ['milan', '💞', 'Milan', 'मिलान'], ['panchang', '📅', 'Panchang', 'पंचांग'], ['rashifal', '♈', 'Rashifal', 'राशिफल'],
-    ['numerology', '🔢', 'Numerology', 'अंक ज्योतिष'], ['tarot', '🃏', 'Tarot', 'टैरो'], ['games', '🎮', 'Games', 'गेम्स'], ['science', '🔬', 'Science', 'विज्ञान'], ['chat', '🤖', 'Shree AI', 'श्री AI'], ['my', '📜', 'My Reports', 'मेरी रिपोर्ट'], ['seva', '🙏', 'Book', 'बुक करें', 'hot']];
+    ['numerology', '🔢', 'Numerology', 'अंक ज्योतिष'], ['tarot', '🃏', 'Tarot', 'टैरो'], ['games', '🎮', 'Games', 'गेम्स'], ['science', '🔬', 'Science', 'विज्ञान', 'new'], ['chat', '🤖', 'Shree AI', 'श्री AI'], ['my', '📜', 'My Reports', 'मेरी रिपोर्ट'], ['seva', '🙏', 'Book', 'बुक करें', 'hot']];
   function renderChrome(route) {
     $('#menu').innerHTML = NAV.map(n => `<a href="#/${n[0]}" class="${n[4] || ''} ${route === n[0] ? 'on' : ''}"><span class="ne">${n[1]} </span>${T(n[2], n[3])}</a>`).join('');
     $('#langBtn').textContent = lang === 'hi' ? 'English' : 'हिंदी';

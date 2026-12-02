@@ -94,7 +94,7 @@
       <span class="sc-lab ${LAB[Ti.l][3]}" style="background:#fff">${labTxt(Ti.l)}</span>
       <h3>${T('Aaj ka Kyun?', 'आज का क्यों?')} ${Ti.e} ${esc(cardText(Ti).n)}</h3><p style="margin:0">${esc(cardText(Ti).w)}</p>
       <div class="sc-src" style="margin-top:8px">${T('Source', 'स्रोत')}: ${esc(Ti.s)}</div>
-      <a class="btn btn-gold btn-sm" style="margin-top:14px" target="_blank" rel="noopener" href="${waShare(`${Ti.e} ${cardText(Ti).n}\n${labTxt(Ti.l)}\n${cardText(Ti).w}\n${T('Source', 'स्रोत')}: ${Ti.s}`)}">${T('WhatsApp par share karo', 'WhatsApp पर शेयर करें')}</a></div></div></section>
+      <a class="btn btn-gold btn-sm" style="margin-top:14px" target="_blank" rel="noopener" href="${waShare(`${Ti.e} ${cardText(Ti).n}\n${labTxt(Ti.l)}\n${cardText(Ti).w}\n${T('Source', 'स्रोत')}: ${Ti.s}`)}">${T('WhatsApp par share karo', 'WhatsApp पर शेयर करें')}</a> <button type="button" class="btn btn-ghost btn-sm" style="margin-top:14px;color:#fff;border-color:#fbbf24" data-scimg="${CARDS.indexOf(Ti)}">📸 ${T('Instagram image banao', 'इंस्टाग्राम इमेज बनाओ')}</button></div></div></section>
 
     <section class="sec" id="sc-cards"><div class="wrap">
       <h2 class="sc-h">${T('Sach, aadha sach ya andhvishwas?', 'सच, आधा सच या अंधविश्वास?')}</h2>
@@ -201,7 +201,7 @@
       chips.innerHTML = [['all', 'Sab', 'सभी'], ['ok', ...LAB.ok.slice(1, 3)], ['part', ...LAB.part.slice(1, 3)], ['myth', ...LAB.myth.slice(1, 3)]].map(a => `<button type="button" class="sc-chip" data-f="${a[0]}" aria-pressed="${cur === a[0]}">${a[0] === 'all' ? '' : LAB[a[0]][0] + ' '}${T(a[1], a[2])}</button>`).join('');
       $$('.sc-chip', chips).forEach(b => b.onclick = () => { cur = b.dataset.f; drawCards(); });
       const list = CARDS.filter(c => (cur === 'all' || c.l === cur) && (!q || (c.en[0] + ' ' + c.hi[0] + ' ' + c.en[1] + ' ' + c.s).toLowerCase().includes(q)));
-      grid.innerHTML = list.length ? list.map(c => { const t = cardText(c); return `<details class="sc-card"><summary><span class="n">${c.e} ${esc(t.n)}</span><span class="sc-lab ${LAB[c.l][3]}">${labTxt(c.l)}</span></summary><p>${esc(t.w)}</p><div class="sc-src">${T('Source', 'स्रोत')}: ${esc(c.s)}</div><a class="sc-share" target="_blank" rel="noopener" href="${waShare(`${c.e} ${t.n}\n${labTxt(c.l)}\n${t.w}\n${T('Source', 'स्रोत')}: ${c.s}`)}">${T('WhatsApp par share', 'WhatsApp पर शेयर')}</a></details>`; }).join('') : `<p class="muted">${T('Kuch nahi mila.', 'कुछ नहीं मिला।')}</p>`;
+      grid.innerHTML = list.length ? list.map(c => { const t = cardText(c); return `<details class="sc-card"><summary><span class="n">${c.e} ${esc(t.n)}</span><span class="sc-lab ${LAB[c.l][3]}">${labTxt(c.l)}</span></summary><p>${esc(t.w)}</p><div class="sc-src">${T('Source', 'स्रोत')}: ${esc(c.s)}</div><button type="button" class="sc-img" data-scimg="${CARDS.indexOf(c)}">📸 ${T('Image banao', 'इमेज बनाओ')}</button> <a class="sc-share" target="_blank" rel="noopener" href="${waShare(`${c.e} ${t.n}\n${labTxt(c.l)}\n${t.w}\n${T('Source', 'स्रोत')}: ${c.s}`)}">${T('WhatsApp par share', 'WhatsApp पर शेयर')}</a></details>`; }).join('') : `<p class="muted">${T('Kuch nahi mila.', 'कुछ नहीं मिला।')}</p>`;
     }
     drawCards();
     on('#scQ', 'input', e => { q = e.target.value.trim().toLowerCase(); drawCards(); });

@@ -119,6 +119,7 @@
       <div id="gStreak" style="margin-top:18px;display:flex;flex-direction:column;align-items:center"></div></div></section>
       <section class="sec"><div class="wrap"><div class="grid g3">${G.map(g => `<div class="card game" style="border-top:5px solid ${g.c}">${playedToday(g.id) && !g.unlimited ? `<span class="pill g done">✓ ${T('Played', 'खेला')}</span>` : ''}
         <div style="font-size:2.4rem">${g.ic}</div><h3 style="margin-top:6px">${T(g.en, g.hi)}</h3><p class="muted small">${T(g.d[0], g.d[1])}</p><div class="area" data-g="${g.id}"><button class="btn btn-gold btn-sm" data-play="${g.id}">${T('Play', 'खेलें')} ▶</button></div></div>`).join('')}</div>
+      <div style="margin-top:34px"><h2 class="center">🙏 ${T('Divine Darshan', 'दिव्य दर्शन')}</h2><div class="blessings" style="margin-top:14px">${[1, 2, 3, 4, 5, 6, 7, 8].map(i => `<a href="images/games/game-${i}.jpg" target="_blank" rel="noopener"><img src="images/games/game-${i}.jpg" alt="${T('Divine Darshan', 'दिव्य दर्शन')} ${i}" loading="lazy"></a>`).join('')}</div></div>
       <div style="margin-top:28px">${App.ctaBook('prashn', T('Games are for fun — for real guidance on your question, ask Manasvi ji.', 'गेम्स मनोरंजन के लिए हैं — अपने सवाल पर असली मार्गदर्शन के लिए मानसवी जी से पूछें।'))}</div>
       <p class="center tiny muted" style="margin-top:14px">${T('All games are for entertainment and spiritual reflection only.', 'सभी गेम्स केवल मनोरंजन और आध्यात्मिक चिंतन के लिए हैं।')}</p></div></section>`;
     paintStreak();

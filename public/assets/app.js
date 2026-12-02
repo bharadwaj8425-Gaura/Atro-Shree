@@ -15,6 +15,7 @@
   const fmtDate = (d, o) => d ? d.toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', Object.assign({ day: 'numeric', month: 'short', year: 'numeric', timeZone: App.tz || 'Asia/Kolkata' }, o || {})) : '—';
   function toast(msg, ms) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), ms || 3200); }
   function log(event, extra) { try { const b = Object.assign({ event, visitor_id: vid, lang }, extra || {}); fetch(AS_API + '/api/log', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b), keepalive: true }).catch(() => { }); } catch (e) { } }
+  App.log = log;
 
   /* ---------------- services catalog ---------------- */
   const SERVICES = [

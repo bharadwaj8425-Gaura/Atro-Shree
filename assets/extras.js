@@ -82,7 +82,7 @@
   }
   function aboutPhoto(v) {
     const e = v.querySelector('.about-emblem'); if (!e) return;
-    const p = document.createElement('div'); p.className = 'about-photo'; p.innerHTML = `<img src="${G(7)}" alt="Manasvi Bharadwaj"><span>🙏</span>`; e.replaceWith(p);
+    const p = document.createElement('div'); p.className = 'about-photo'; p.innerHTML = `<img src="${AV}" alt="Manasvi Bharadwaj"><span>🙏</span>`; e.replaceWith(p);
   }
 
   /* ---- 6. wrap every route ---- */

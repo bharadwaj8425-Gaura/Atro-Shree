@@ -94,7 +94,7 @@
       <span class="sc-lab ${LAB[Ti.l][3]}" style="background:#fff">${labTxt(Ti.l)}</span>
       <h3>${T('Aaj ka Kyun?', 'आज का क्यों?')} ${Ti.e} ${esc(cardText(Ti).n)}</h3><p style="margin:0">${esc(cardText(Ti).w)}</p>
       <div class="sc-src" style="margin-top:8px">${T('Source', 'स्रोत')}: ${esc(Ti.s)}</div>
-      <a class="btn btn-gold btn-sm" style="margin-top:14px" target="_blank" rel="noopener" href="${waShare(`${Ti.e} ${cardText(Ti).n}\n${labTxt(Ti.l)}\n${cardText(Ti).w}\n${T('Source', 'स्रोत')}: ${Ti.s}`)}">${T('WhatsApp par share karo', 'WhatsApp पर शेयर करें')}</a> <button type="button" class="btn btn-ghost btn-sm" style="margin-top:14px;color:#fff;border-color:#fbbf24" data-scimg="${CARDS.indexOf(Ti)}">📸 ${T('Instagram image banao', 'इंस्टाग्राम इमेज बनाओ')}</button></div></div></section>
+      <a class="btn btn-gold btn-sm" style="margin-top:14px" target="_blank" rel="noopener" href="${waShare(`${Ti.e} ${cardText(Ti).n}\n${labTxt(Ti.l)}\n${cardText(Ti).w}\n${T('Source', 'स्रोत')}: ${Ti.s}`)}">${T('WhatsApp par share karo', 'WhatsApp पर शेयर करें')}</a> <button type="button" class="btn btn-ghost btn-sm" style="margin-top:14px;background:transparent;color:#fff;border-color:#fbbf24" data-scimg="${CARDS.indexOf(Ti)}">📸 ${T('Instagram image banao', 'इंस्टाग्राम इमेज बनाओ')}</button></div></div></section>
 
     <section class="sec" id="sc-cards"><div class="wrap">
       <h2 class="sc-h">${T('Sach, aadha sach ya andhvishwas?', 'सच, आधा सच या अंधविश्वास?')}</h2>
